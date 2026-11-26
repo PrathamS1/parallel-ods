@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Parallel ODS</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app-container">
+    <!-- Sidebar -->
+    <aside id="sidebar">
+      <h1 id="sidebar-title">Parallel ODS</h1>
+
+      <!-- New Session Button -->
+      <button id="new-session-btn" class="btn-primary">New Session</button>
+
+      <!-- Sessions List -->
+      <ul id="sessions-list"></ul>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main id="main-content">
+      <!-- Top Bar -->
+      <header id="top-bar">
+        <h2 id="top-heading">Welcome to Parallel ODS</h2>
+
+        <!-- Model Select Dropdown -->
+        <select id="model-select" class="model-select">
+          <option value="" disabled selected>Select a model...</option>
+        </select>
+      </header>
+
+      <!-- Messages Container -->
+      <div id="messages-container">
+        <!-- Welcome Card -->
+        <div id="welcome-card" class="welcome-card">
+          <p>Welcome to Parallel ODS. Select a model from the dropdown to begin.</p>
+        </div>
+
+        <!-- Message Bubbles -->
+        <div id="message-bubbles" class="message-bubbles"></div>
+
+        <!-- Chat Input Bar -->
+        <div id="chat-input-bar">
+          <textarea id="chat-input" rows="1" placeholder="Enter your message..."></textarea>
+
+          <button id="send-btn" class="btn-secondary">Send</button>
+          <button id="stop-btn" class="btn-danger">Stop</button>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Scripts in exact order -->
+  <script src="storage.js"></script>
+  <script src="api.js"></script>
+  <script src="app.js"></script>
+
+</body>
+</html>

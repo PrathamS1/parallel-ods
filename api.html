@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Parallel ODS API</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 20px; }
+    .api-info { background-color: #3498db; color: white; padding: 15px; border-radius: 8px; text-align: center; margin-bottom: 20px; }
+    .status-bar { background-color: #e3f2fd; padding: 10px; border-radius: 4px; margin-bottom: 15px; }
+    .status-value { font-size: 18px; font-weight: bold; color: #2c3e50; }
+    .error-message { background-color: #ffebee; padding: 10px; border-radius: 4px; margin-bottom: 15px; }
+    .log-container { background-color: #f8f9fa; padding: 15px; border-radius: 8px; max-height: 300px; overflow-y: auto; margin-bottom: 20px; font-family: monospace; font-size: 12px; }
+    .log-entry { padding: 5px 0; border-bottom: 1px solid #e9ecef; }
+    .log-entry.error { color: #dc3545; }
+    .log-entry.info { color: #28a745; }
+    .model-preview { margin-top: 20px; background-color: #fff3cd; padding: 10px; border-radius: 8px; }
+    .model-preview h3 { margin-top: 0; color: #856404; }
+    .model-preview pre { background-color: #f5f5f5; padding: 10px; border-radius: 4px; overflow-x: auto; font-size: 12px; }
+    button { padding: 8px 16px; margin-right: 5px; cursor: pointer; border: none; border-radius: 4px; color: white; }
+    .btn-send { background-color: #28a745; }
+    .btn-stop { background-color: #dc3545; }
+    .btn-new { background-color: #ffc107; color: black; }
+  </style>
+</head>
+<body>
+  <div class="api-info">Parallel ODS API - Local Model Service (Port 11434)</div>
+
+  <div class="status-bar">
+    <p>Status: <span class="status-value" id="status"></span></p>
+    <p>Last Model: <strong id="last-model"></strong></p>
+  </div>
+
+  <div class="error-message" id="error-message"></div>
+
+  <h2>Status</h2>
+  <div class="log-container" id="log-container">
+    <!-- Log entries will appear here -->
+    <div class="log-entry info">Waiting for model configuration...</div>
+  </div>
+
+  <button class="btn btn-send" onclick="sendMessage()">Send Message</button>
+  <button class="btn btn-stop" onclick="stopStream()">Stop Stream</button>
+  <button class="btn btn-new" onclick="resetUI()">New Session</button>
+
+  <h2>Model Configuration</h2>
+  <div class="model-preview">
+    <h3>Available Models:</h3>
+    <pre id="model-preview"></pre>
+  </div>
+
+  <script src="/playground/parallel-ods/api.js"></script>
+</body>
+</html>

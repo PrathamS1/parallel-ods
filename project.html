@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Parallel ODS Project</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 20px; }
+    .project-header { background-color: #3498db; color: white; padding: 20px; border-radius: 8px; text-align: center; margin-bottom: 20px; }
+    .section { background-color: #f8f9fa; padding: 15px; margin-bottom: 15px; border-radius: 8px; }
+    h2 { color: #2c3e50; }
+    .model-list { list-style: none; padding: 0; }
+    .model-item { padding: 8px 12px; margin-bottom: 5px; background-color: #e8f5e9; border-radius: 4px; display: flex; justify-content: space-between; align-items: center; }
+    .btn { padding: 6px 12px; margin-right: 5px; cursor: pointer; border: none; border-radius: 4px; color: white; }
+    .btn-send { background-color: #28a745; }
+    .btn-stop { background-color: #dc3545; }
+    .btn-new { background-color: #ffc107; color: black; }
+  </style>
+</head>
+<body>
+  <div class="project-header">Parallel ODS Project</div>
+
+  <h2>Model Configuration</h2>
+  <div class="section">
+    <p>Select your model configuration:</p>
+    <select id="model-select"></select></select>
+
+    <button class="btn btn-send" onclick="sendMessage()">Send Message</button>
+    <button class="btn btn-stop" onclick="stopStream()">Stop Stream</button>
+    <button class="btn btn-new" onclick="resetUI()">New Session</button>
+  </div>
+
+  <h2>Status</h2>
+  <div class="section">
+    <p>Status: <strong id="status"></strong></p>
+    <p>Last Model: <strong id="last-model"></strong></p>
+  </div>
+
+  <script src="/playground/parallel-ods/api.js"></script>
+</body>
+</html>

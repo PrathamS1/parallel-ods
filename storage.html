@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Parallel ODS Storage Module</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 20px; }
+    .storage-info { background-color: #3498db; color: white; padding: 15px; border-radius: 8px; text-align: center; margin-bottom: 20px; }
+    .model-list { list-style: none; padding: 0; margin-top: 20px; }
+    .model-item { padding: 8px 12px; margin-bottom: 5px; background-color: #e8f5e9; border-radius: 4px; display: flex; justify-content: space-between; align-items: center; }
+    .btn { padding: 6px 12px; margin-right: 5px; cursor: pointer; border: none; border-radius: 4px; color: white; }
+    .btn-send { background-color: #28a745; }
+    .btn-stop { background-color: #dc3545; }
+    .btn-new { background-color: #ffc107; color: black; }
+  </style>
+</head>
+<body>
+  <div class="storage-info">Storage Module - Local Model Service (Port 11434)</div>
+
+  <h2>Status</h2>
+  <p>Last Model: <strong id="last-model"></strong></p>
+
+  <h2>All Models</h2>
+  <ul class="model-list" id="model-list"></ul>
+
+  <button class="btn btn-send" onclick="sendMessage()">Send Message</button>
+  <button class="btn btn-stop" onclick="stopStream()">Stop Stream</button>
+  <button class="btn btn-new" onclick="resetUI()">New Session</button>
+
+  <script src="/playground/parallel-ods/storage.js"></script>
+</body>
+</html>
