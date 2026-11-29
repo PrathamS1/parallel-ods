@@ -17,6 +17,13 @@
 
       <!-- Sessions List -->
       <ul id="sessions-list"></ul>
+
+      <!-- API Settings -->
+      <div id="api-settings">
+        <label for="api-url-input">API Endpoint</label>
+        <input type="text" id="api-url-input" placeholder="Enter local API URL">
+        <button id="save-api-btn" type="button">Save</button>
+      </div>
     </aside>
 
     <!-- Main Content Area -->
@@ -38,6 +45,12 @@
           <p>Welcome to Parallel ODS. Select a model from the dropdown to begin.</p>
         </div>
 
+        <!-- Preview Banner -->
+        <div id="preview-banner" class="preview-banner" style="display: none;">
+          <span id="preview-banner-text">ODS Portal preview blocks local network requests so open index.html locally or with a local server to chat with your local model.</span>
+          <button id="copy-cmd-btn" type="button">Copy Local Command</button>
+        </div>
+
         <!-- Message Bubbles -->
         <div id="message-bubbles" class="message-bubbles"></div>
 
@@ -53,9 +66,10 @@
   </div>
 
   <!-- Scripts in exact order -->
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
   <script src="storage.js"></script>
   <script src="api.js"></script>
-  <script src="app.js"></script>
+<script src="app.js"></script>
 
 </body>
 </html>

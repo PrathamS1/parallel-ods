@@ -1,105 +1,142 @@
-// DOM elements by ID: model-select, new-session-btn, chat-input, send-btn, stop-btn, message-bubbles, welcome-card
-const modelSelect = document.querySelector('#model-select'); // Model dropdown selector
-const newSessionBtn = document.querySelector('#new-session-btn'); // New session button
-const chatInput = document.querySelector('#chat-input'); // Chat input field
-const sendBtn = document.querySelector('#send-btn'); // Send message button
-const stopBtn = document.querySelector('#stop-btn'); // Stop stream button
-const messageBubbles = document.querySelector('.message-bubbles'); // Container for message bubbles
-const welcomeCard = document.querySelector('.welcome-card'); // Welcome card element
-let abortController = null;
+const modelSelect = document.getElementById('model-select');
+const newSessionBtn = document.getElementById('new-session-btn');
+const chatInput = document.getElementById('chat-input');
+const sendBtn = document.getElementById('send-btn');
+const stopBtn = document.getElementById('stop-btn');
+const apiUrlInput = document.getElementById('api-url-input');
+const saveApiBtn = document.getElementById('save-api-btn');
+const previewBanner = document.getElementById('preview-banner');
+const copyCmdBtn = document.getElementById('copy-cmd-btn');
+const messageBubbles = document.querySelector('.message-bubbles');
+const welcomeCard = document.querySelector('.welcome-card');
+
+let abortController;
+
+function renderMarkdown(text) {
+  if (typeof marked !== 'undefined') {
+    return marked.parse(text);
+  } else {
+    return text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  }
+}
+
+function loadModels() {
+  ParallelAPI.fetchModels().then((models) => {
+    if (models && models.length > 0) {
+      modelSelect.innerHTML = '';
+      models.forEach((model) => {
+        const option = document.createElement('option');
+        option.value = model;
+        option.textContent = model;
+        modelSelect.appendChild(option);
+      });
+
+      previewBanner.style.display = 'none';
+
+    } else {
+      previewBanner.style.display = 'flex';
+
+    }
+  }).catch((error) => {
+    console.error('Failed to fetch models:', error);
+    previewBanner.style.display = 'flex';
+
+  });
+}
 
 function sendMessage() {
-  const inputText = chatInput.value.trim();
+  const text = chatInput.value.trim();
 
-  if (!inputText) {
-    return; // Nothing to send
+  if (text === '') {
+    return;
   }
 
-  // Hide the welcome card if it exists
   if (welcomeCard) {
     welcomeCard.style.display = 'none';
   }
 
-  // Create a user bubble element with user text and append to the container
-  const messageUser = document.createElement('div');
-  messageUser.className = 'message-user';
-  messageUser.textContent = inputText;
+  const userMessageDiv = document.createElement('div');
+  userMessageDiv.className = 'message-user';
+  userMessageDiv.textContent = text;
+  messageBubbles.appendChild(userMessageDiv);
 
-  messageBubbles.appendChild(messageUser);
+  const assistantMessageDiv = document.createElement('div');
+  assistantMessageDiv.className = 'message-assistant';
+  assistantMessageDiv.textContent = 'Thinking...';
+  messageBubbles.appendChild(assistantMessageDiv);
 
-  // Create an assistant bubble element with empty text and append to the container
-  const messageAssistant = document.createElement('div');
-  messageAssistant.className = 'message-assistant';
-  messageAssistant.textContent = '';
-
-  messageBubbles.appendChild(messageAssistant);
-
-  // Clear chat input value after sending
   chatInput.value = '';
+  messageBubbles.scrollTop = messageBubbles.scrollHeight;
 
-  // Create a new AbortController instance and set it to abortController
   abortController = new AbortController();
 
-  // Call ParallelAPI.sendMessage passing model, messages array with role user and content user text,
-  // a chunk callback that appends incoming text to the assistant bubble, and an onDone callback that resets the abort controller variable to null
   ParallelAPI.sendMessage({
     model: modelSelect.value,
-    messages: [{ role: 'user', content: inputText }],
-    onChunk: (text) => {
-      if (messageAssistant) {
-        messageAssistant.textContent += text; // Append incoming text to the assistant bubble
-      }
+    messages: [{ role: 'user', content: text }],
+    signal: abortController.signal,
+    onChunk: (reply) => {
+      assistantMessageDiv.innerHTML = renderMarkdown(reply);
+      messageBubbles.scrollTop = messageBubbles.scrollHeight;
     },
     onDone: () => {
-      // Reset the abort controller variable to null when stream completes successfully
       abortController = null;
     }
   });
 
 }
 
-// Event listeners attached after sendMessage function closes:
 sendBtn.addEventListener('click', sendMessage);
 
-chatInput.addEventListener('keydown', (event) => {
+chatInput.addEventListener('keydown', function(event) {
   if (event.key === 'Enter' && !event.shiftKey) {
-    event.preventDefault(); // Prevent default Enter behavior
     sendMessage();
+    event.preventDefault();
   }
+
 });
 
-stopBtn.addEventListener('click', () => {
-  if (abortController) {
-    abortController.abort(); // Abort the current request and clear the controller reference
-    abortController = null; // Clear the abort controller reference
+stopBtn.addEventListener('click', function() {
+  if (abortController !== null) {
+    abortController.abort();
+    abortController = null;
   }
+
 });
 
-newSessionBtn.addEventListener('click', () => {
-  if (messageUser) {
-    messageUser.remove(); // Remove all message bubbles and reset state
-  }
-
-  chatInput.value = ''; // Clear input
+newSessionBtn.addEventListener('click', function() {
+  messageBubbles.innerHTML = '';
+  chatInput.value = '';
 
   if (welcomeCard) {
-    welcomeCard.style.display = 'block'; // Show welcome card
-  } else {
-    welcomeCard.style.display = 'none'; // Hide welcome card if it was shown before
+    welcomeCard.style.display = 'block';
   }
+
 });
 
-// Call ParallelAPI.fetchModels at the bottom to populate the model dropdown with option elements for each returned model
-fetchModels().then((models) => {
-  if (models.length > 0) {
-    const options = models.map((modelId, index) => {
-      return new Option(modelId, index);
-    });
+saveApiBtn.addEventListener('click', function() {
+  ParallelAPI.setBaseUrl(apiUrlInput.value);
+  apiUrlInput.value = ParallelAPI.getBaseUrl();
+  loadModels();
 
-    // Clear the model-select element and append new option elements for each model name
-    modelSelect.innerHTML = '';
-    modelSelect.add(...options);
-  } else {
-    console.warn('No models available in ParallelAPI');
-  }
 });
+
+copyCmdBtn.addEventListener('click', function() {
+  navigator.clipboard.writeText('python3 -m http.server 5500').then(() => {
+    copyCmdBtn.textContent = 'Copied!';
+    setTimeout(() => {
+      copyCmdBtn.textContent = 'Copy Command';
+    }, 2000);
+
+  }).catch((error) => {
+    console.error('Failed to copy:', error);
+
+  });
+
+});
+
+if (apiUrlInput) {
+  apiUrlInput.value = ParallelAPI.getBaseUrl();
+  loadModels();
+
+
+}
