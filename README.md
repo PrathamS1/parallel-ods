@@ -1,6 +1,6 @@
 # Parallel ODS
 
-A responsive, local-first chat workbench built for Open Data Science (ODS) and OpenAI-compatible inference backends. This project provides a privacy-focused environment where all processing happens locally on your machine, with zero cloud dependencies and fast local streaming capabilities.
+A responsive, local-first chat workbench built for ODS and OpenAI-compatible inference backends. This project provides a privacy-focused environment where all processing happens locally on your machine, with zero cloud dependencies and fast local streaming capabilities.
 
 ## Key Features
 
